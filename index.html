@@ -24,7 +24,7 @@
           colors: {
             bg: '#0E0E0E',
             surface: '#141414',
-            surfaceAlt: '#1A1A1A',
+            surfaceAlt: '#191919',
             lime: '#D4FF00',
             muted: '#A1A1AA',
           },
@@ -43,14 +43,26 @@
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Textura sutil de puntos para acabado de agencia */
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     /* Brillo ambiental superior en lima eléctrico */
     .ambient-glow {
-      background: radial-gradient(65% 45% at 50% 0%, rgba(212, 255, 0, 0.14) 0%, rgba(212, 255, 0, 0.03) 48%, rgba(14, 14, 14, 0) 100%);
+      background: radial-gradient(68% 46% at 50% 0%, rgba(212, 255, 0, 0.14) 0%, rgba(212, 255, 0, 0.035) 48%, rgba(14, 14, 14, 0) 100%);
     }
 
-    /* Animación sutil de entrada */
+    /* Brillo superior sutil en tarjetas destacadas */
+    .card-sheen {
+      background-image: radial-gradient(100% 55% at 50% 0%, rgba(212, 255, 0, 0.09) 0%, rgba(25, 25, 25, 0) 75%);
+    }
+
+    /* Animación suave de entrada */
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -66,49 +78,51 @@
       animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Transición suave para el acordeón de paquetes */
+    /* Transición fluida para el acordeón de paquetes */
     .details-panel {
-      transition: grid-template-rows 0.28s ease, opacity 0.25s ease;
+      transition: grid-template-rows 0.28s ease, opacity 0.24s ease;
     }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden selection:bg-lime selection:text-bg">
+<body class="min-h-screen relative overflow-x-hidden bg-dot-grid selection:bg-lime selection:text-bg">
 
   <!-- Brillo superior ambiental -->
-  <div class="pointer-events-none fixed inset-x-0 top-0 h-[440px] ambient-glow z-0" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[460px] ambient-glow z-0" aria-hidden="true"></div>
 
   <!-- Contenedor principal mobile-first -->
-  <main class="relative z-10 w-full max-w-md mx-auto px-5 pt-9 pb-14 flex flex-col gap-7 animate-fade-up">
+  <main class="relative z-10 w-full max-w-md mx-auto px-4 sm:px-5 pt-10 pb-14 flex flex-col gap-8 animate-fade-up">
 
     <!-- =========================================================
-         HEADER / PERFIL DE MARCA
+         HEADER / PERFIL DE MARCA + NAVEGACIÓN RÁPIDA
          ========================================================= -->
     <header class="flex flex-col items-center text-center">
       <!-- Avatar circular con ./logo.jpeg y respaldo SVG automático -->
-      <div class="w-24 h-24 rounded-full overflow-hidden bg-[#121212] border border-white/10 shadow-[0_0_35px_rgba(212,255,0,0.16)] mb-4 flex items-center justify-center">
-        <img
-          src="./logo.jpeg"
-          alt="Logo Flow Agency"
-          class="w-full h-full object-cover"
-          onerror="this.classList.add('hidden'); document.getElementById('logoFallbackSvg').classList.remove('hidden');"
-        />
-        <!-- SVG minimalista de respaldo si ./logo.jpeg no está presente -->
-        <svg id="logoFallbackSvg" class="hidden w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Flow Agency Monograma">
-          <path d="M22 14H52L48.5 23.5H27.5L25 30H43.5L40 39.5H21.5L16.5 52H7.5L18.5 21.5C19.6 17 20.6 14 22 14Z" fill="#FFFFFF" />
-          <path d="M27.5 43.5H37.5L32.5 52H22.5L27.5 43.5Z" fill="#D4FF00" />
-        </svg>
+      <div class="relative mb-4">
+        <div class="w-24 h-24 rounded-full overflow-hidden bg-[#121212] ring-1 ring-white/15 ring-offset-2 ring-offset-bg shadow-[0_0_38px_rgba(212,255,0,0.18)] flex items-center justify-center">
+          <img
+            src="./logo.jpeg"
+            alt="Logo Flow Agency"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); document.getElementById('logoFallbackSvg').classList.remove('hidden');"
+          />
+          <!-- SVG minimalista de respaldo si ./logo.jpeg no está presente -->
+          <svg id="logoFallbackSvg" class="hidden w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Flow Agency Monograma">
+            <path d="M22 14H52L48.5 23.5H27.5L25 30H43.5L40 39.5H21.5L16.5 52H7.5L18.5 21.5C19.6 17 20.6 14 22 14Z" fill="#FFFFFF" />
+            <path d="M27.5 43.5H37.5L32.5 52H22.5L27.5 43.5Z" fill="#D4FF00" />
+          </svg>
+        </div>
       </div>
 
       <!-- Nombre y subtítulo -->
       <h1 class="font-display font-extrabold text-3xl tracking-tight text-white leading-none flex items-baseline justify-center">
         FLOW<span class="text-lime">.</span>
       </h1>
-      <p class="font-display font-semibold text-[11px] tracking-[0.28em] text-muted mt-1 uppercase">
+      <p class="font-display font-semibold text-[11px] tracking-[0.3em] text-muted mt-1.5 uppercase">
         AGENCY
       </p>
 
       <!-- Badge de disponibilidad -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 mt-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 backdrop-blur border border-white/10 mt-4">
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-lime"></span>
@@ -117,69 +131,272 @@
       </div>
 
       <!-- Frase corta -->
-      <p class="mt-3.5 text-sm text-muted leading-relaxed max-w-[340px]">
+      <p class="mt-3.5 text-[13.5px] text-muted leading-relaxed max-w-[330px]">
         Vende más en redes sin complicarte la vida. Contenido, pauta y sistemas pensados en resultados.
       </p>
+
+      <!-- Barra de salto rápido (2 pills) -->
+      <nav aria-label="Navegación rápida" class="w-full mt-5 p-1 rounded-2xl bg-surface/90 border border-white/10 grid grid-cols-2 gap-1.5">
+        <a href="#paquetes"
+           class="py-2.5 px-3 rounded-xl bg-surfaceAlt text-white hover:text-lime border border-white/5 hover:border-lime/30 font-display font-semibold text-xs transition-all text-center">
+          Paquetes Diciembre
+        </a>
+        <a href="#sistema"
+           class="py-2.5 px-3 rounded-xl text-muted hover:text-white hover:bg-surfaceAlt border border-transparent hover:border-white/10 font-display font-semibold text-xs transition-all text-center">
+          Sistema Tienda + PC
+        </a>
+      </nav>
     </header>
 
     <!-- =========================================================
-         SECCIÓN 1: TARJETA ESTRELLA DESTACADA (SISTEMA INTEGRAL)
+         SECCIÓN 1: PAQUETES EXPRÉS DE DICIEMBRE (ACORDEÓN)
          ========================================================= -->
-    <section aria-labelledby="flagship-title">
-      <div class="relative rounded-3xl bg-gradient-to-b from-surfaceAlt to-surface border border-[#D4FF00]/40 shadow-[0_0_36px_rgba(212,255,0,0.09)] p-5 flex flex-col gap-4">
+    <section id="paquetes" aria-labelledby="paquetes-title" class="scroll-mt-6 flex flex-col gap-4">
+      <div class="px-1">
+        <h2 id="paquetes-title" class="font-display font-extrabold text-xl text-white tracking-tight">
+          Paquetes Exprés de Diciembre
+        </h2>
+        <p class="text-xs text-muted mt-1">
+          Soluciones rápidas para atraer clientes a tu WhatsApp.
+        </p>
+      </div>
 
-        <!-- Etiqueta superior llamativa -->
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime/15 border border-lime/35 text-[10px] font-display font-bold tracking-wider text-lime uppercase">
-            <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
+      <!-- Paquete 1: Pack Activación Pauta ($50/mes) — Cerrado por defecto -->
+      <article class="rounded-3xl bg-surface border border-white/10 hover:border-lime/35 p-5 transition-colors flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-muted mb-2">
+              Ideal para probar
+            </span>
+            <h3 class="font-display font-bold text-base text-white leading-snug">
+              Pack Activación Pauta
+            </h3>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block font-display font-extrabold text-2xl text-white leading-none">$50</span>
+            <span class="block text-[11px] font-medium text-muted mt-1">/ mes</span>
+          </div>
+        </div>
+
+        <button type="button"
+                class="toggle-details flex items-center justify-between text-xs font-medium text-muted hover:text-white transition-colors py-1.5 border-t border-white/5 pt-3"
+                aria-expanded="false"
+                data-target="details-pack-1">
+          <span class="toggle-label">Ver qué incluye</span>
+          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="details-pack-1" class="details-panel grid grid-rows-[0fr] opacity-0">
+          <div class="overflow-hidden">
+            <ul class="space-y-2.5 text-xs text-muted pb-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">2 diseños de alto impacto + 1 Reel corto de producto.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">Campaña publicitaria activa en Meta Ads.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Pack%20Activaci%C3%B3n%20Pauta%20(%2450%2Fmes)."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-lime hover:text-bg text-white font-display font-semibold text-xs text-center transition-all active:scale-[0.98]">
+          Solicitar Pack Activación
+        </a>
+      </article>
+
+      <!-- Paquete 2: Pack Ventas de Diciembre ($125/mes) — Destacado y abierto por defecto -->
+      <article class="rounded-3xl bg-surfaceAlt card-sheen border border-lime/50 shadow-[0_0_28px_rgba(212,255,0,0.08)] p-5 flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full bg-lime text-bg mb-2 uppercase tracking-wide">
+              Más solicitado
+            </span>
+            <h3 class="font-display font-bold text-base text-white leading-snug">
+              Pack Ventas de Diciembre
+            </h3>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block font-display font-extrabold text-2xl text-lime leading-none">$125</span>
+            <span class="block text-[11px] font-medium text-muted mt-1">/ mes</span>
+          </div>
+        </div>
+
+        <button type="button"
+                class="toggle-details flex items-center justify-between text-xs font-medium text-white/85 hover:text-white transition-colors py-1.5 border-t border-white/10 pt-3"
+                aria-expanded="true"
+                data-target="details-pack-2">
+          <span class="toggle-label">Ocultar detalles</span>
+          <svg class="w-4 h-4 rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="details-pack-2" class="details-panel grid grid-rows-[1fr] opacity-100">
+          <div class="overflow-hidden">
+            <ul class="space-y-2.5 text-xs text-white/85 pb-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">2 historias diarias durante 5 días a la semana.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">6 diseños promocionales + 3 Reels de producto.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">Optimización de perfil de Instagram y WhatsApp Business.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">Montaje y optimización de anuncios en Meta Ads durante el mes.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20reservar%20el%20Pack%20Ventas%20de%20Diciembre%20(%24125%2Fmes)."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full py-3.5 px-4 rounded-2xl bg-lime text-bg hover:brightness-110 font-display font-extrabold text-xs text-center shadow-[0_8px_22px_rgba(212,255,0,0.2)] transition-all active:scale-[0.98]">
+          Reservar Pack Ventas Diciembre
+        </a>
+      </article>
+
+      <!-- Paquete 3: Combo Sistema + Ventas ($325) — Cerrado por defecto -->
+      <article class="rounded-3xl bg-surface border border-white/10 hover:border-lime/35 p-5 transition-colors flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-lime/10 text-lime border border-lime/20 mb-2">
+              Solución Completa
+            </span>
+            <h3 class="font-display font-bold text-base text-white leading-snug">
+              Combo Sistema + Ventas
+            </h3>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block font-display font-extrabold text-2xl text-white leading-none">$325</span>
+            <span class="block text-[11px] font-medium text-muted mt-1">Pago único</span>
+          </div>
+        </div>
+
+        <button type="button"
+                class="toggle-details flex items-center justify-between text-xs font-medium text-muted hover:text-white transition-colors py-1.5 border-t border-white/5 pt-3"
+                aria-expanded="false"
+                data-target="details-pack-3">
+          <span class="toggle-label">Ver qué incluye</span>
+          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="details-pack-3" class="details-panel grid grid-rows-[0fr] opacity-0">
+          <div class="overflow-hidden">
+            <ul class="space-y-2.5 text-xs text-muted pb-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">Sistema Integral completo (Tienda Online USD/Bs + App de Escritorio).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">4 diseños promocionales de lanzamiento.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">Montaje de campaña en Meta Ads llevando tráfico directo a tu tienda.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Combo%20Sistema%20%2B%20Ventas%20(%24350)."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-lime hover:text-bg text-white font-display font-semibold text-xs text-center transition-all active:scale-[0.98]">
+          Solicitar Combo Completo
+        </a>
+      </article>
+
+      <!-- Nota transparente en caja sutil -->
+      <div class="rounded-2xl bg-surface/80 border border-white/10 px-4 py-3 flex items-start gap-2.5">
+        <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <p class="text-[11px] text-muted leading-relaxed">
+          En campañas, la inversión publicitaria va directo a Meta según tu presupuesto. Forma de pago: 50% al iniciar y 50% al entregar.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: TARJETA ESTRELLA DESTACADA (SISTEMA INTEGRAL)
+         ========================================================= -->
+    <section id="sistema" aria-labelledby="flagship-title" class="scroll-mt-6">
+      <div class="relative rounded-3xl bg-gradient-to-b from-surfaceAlt to-surface card-sheen border border-lime/35 shadow-[0_0_40px_rgba(212,255,0,0.08)] p-5 flex flex-col gap-5">
+
+        <!-- Etiqueta superior pulsante -->
+        <div class="flex items-center">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime/15 border border-lime/35 text-[10px] font-display font-bold tracking-wider text-lime uppercase">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-lime"></span>
+            </span>
             CUPOS DE LANZAMIENTO • 3 DISPONIBLES
           </span>
         </div>
 
         <!-- Título y descripción -->
         <div>
-          <h2 id="flagship-title" class="font-display font-extrabold text-xl text-white leading-snug">
+          <h2 id="flagship-title" class="font-display font-extrabold text-xl text-white leading-snug tracking-tight">
             Sistema Integral: Tienda Online + App de Escritorio
           </h2>
-          <p class="mt-1.5 text-xs text-muted leading-relaxed">
+          <p class="mt-2 text-xs text-muted leading-relaxed">
             Tu tienda abierta 24/7 desde el celular conectada directamente al software de control en tu PC.
           </p>
         </div>
 
-        <!-- Grid de 4 módulos reales -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Lista vertical limpia de los 4 módulos -->
+        <div class="flex flex-col gap-2.5">
           <!-- Módulo 1 -->
-          <div class="rounded-2xl bg-bg/75 border border-white/10 p-3 flex items-start gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-lime/10 text-lime flex items-center justify-center shrink-0 mt-0.5">
+          <div class="rounded-2xl bg-bg/80 border border-white/10 p-3.5 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-lime/10 border border-lime/20 text-lime flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                 <line x1="12" y1="18" x2="12.01" y2="18"></line>
               </svg>
             </span>
-            <div>
-              <h3 class="font-display font-bold text-xs text-white leading-tight">Tienda Web tipo App (USD / Bs)</h3>
-              <p class="text-[11px] text-muted mt-0.5 leading-snug">Catálogo rápido con buscador, categorías y doble precio automático.</p>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-xs text-white leading-snug">Tienda Web tipo App (USD / Bs)</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed">Catálogo rápido con buscador, categorías y doble precio automático.</p>
             </div>
           </div>
 
           <!-- Módulo 2 -->
-          <div class="rounded-2xl bg-bg/75 border border-white/10 p-3 flex items-start gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-lime/10 text-lime flex items-center justify-center shrink-0 mt-0.5">
+          <div class="rounded-2xl bg-bg/80 border border-white/10 p-3.5 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-lime/10 border border-lime/20 text-lime flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                 <line x1="8" y1="21" x2="16" y2="21"></line>
                 <line x1="12" y1="17" x2="12" y2="21"></line>
               </svg>
             </span>
-            <div>
-              <h3 class="font-display font-bold text-xs text-white leading-tight">Pedidos directo a tu PC</h3>
-              <p class="text-[11px] text-muted mt-0.5 leading-snug">Recibe cada orden organizada en tu App de Escritorio sin perder chats.</p>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-xs text-white leading-snug">Pedidos directo a tu PC</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed">Recibe cada orden organizada en tu App de Escritorio sin perder chats.</p>
             </div>
           </div>
 
           <!-- Módulo 3 -->
-          <div class="rounded-2xl bg-bg/75 border border-white/10 p-3 flex items-start gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-lime/10 text-lime flex items-center justify-center shrink-0 mt-0.5">
+          <div class="rounded-2xl bg-bg/80 border border-white/10 p-3.5 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-lime/10 border border-lime/20 text-lime flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
@@ -187,51 +404,68 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
             </span>
-            <div>
-              <h3 class="font-display font-bold text-xs text-white leading-tight">Registro de Clientes</h3>
-              <p class="text-[11px] text-muted mt-0.5 leading-snug">Base de datos propia con historial de compras y usuarios.</p>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-xs text-white leading-snug">Registro de Clientes</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed">Base de datos propia con historial de compras y usuarios.</p>
             </div>
           </div>
 
           <!-- Módulo 4 -->
-          <div class="rounded-2xl bg-bg/75 border border-white/10 p-3 flex items-start gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-lime/10 text-lime flex items-center justify-center shrink-0 mt-0.5">
+          <div class="rounded-2xl bg-bg/80 border border-white/10 p-3.5 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-lime/10 border border-lime/20 text-lime flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="20" x2="18" y2="10"></line>
                 <line x1="12" y1="20" x2="12" y2="4"></line>
                 <line x1="6" y1="20" x2="6" y2="14"></line>
               </svg>
             </span>
-            <div>
-              <h3 class="font-display font-bold text-xs text-white leading-tight">Ingresos, Egresos y Reportes</h3>
-              <p class="text-[11px] text-muted mt-0.5 leading-snug">Control de caja y reportes de venta en tiempo real sin cuadernos.</p>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-xs text-white leading-snug">Ingresos, Egresos y Reportes</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed">Control de caja y reportes de venta en tiempo real sin cuadernos.</p>
             </div>
           </div>
         </div>
 
-        <!-- Bloque comparativo de 2 modalidades de precio -->
-        <div class="rounded-2xl bg-bg/85 border border-white/10 p-3.5 grid grid-cols-2 divide-x divide-white/10">
-          <div class="pr-3 flex flex-col justify-between">
+        <!-- Comparativa de precios (2 tarjetas equilibradas lado a lado) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- Tarjeta A: Plan Fundadores -->
+          <div class="rounded-2xl bg-bg/90 border border-lime/40 p-3.5 flex flex-col justify-between">
             <div>
               <span class="block text-[10px] uppercase tracking-wider text-lime font-display font-bold">Plan Fundadores</span>
-              <span class="block font-display font-extrabold text-base text-white mt-1">$65 <span class="text-[11px] font-medium text-muted">/ 3 meses</span></span>
-              <span class="block font-display font-bold text-xs text-lime">+ $25/mes</span>
+              <div class="mt-2 flex items-baseline gap-1 flex-wrap">
+                <span class="font-display font-extrabold text-2xl text-white leading-none">$65</span>
+                <span class="text-[11px] font-medium text-muted">/ 3 meses</span>
+              </div>
+              <span class="inline-block mt-1.5 text-[11px] font-display font-bold text-lime">
+                Luego $25/mes
+              </span>
             </div>
-            <p class="text-[10px] text-muted leading-snug mt-2">Soporte prioritario y actualizaciones incluidas.</p>
+            <p class="text-[10.5px] text-muted leading-snug mt-3 pt-2.5 border-t border-white/10">
+              Soporte prioritario y actualizaciones incluidas.
+            </p>
           </div>
 
-          <div class="pl-3 flex flex-col justify-between">
+          <!-- Tarjeta B: Llave en Mano -->
+          <div class="rounded-2xl bg-bg/90 border border-white/10 p-3.5 flex flex-col justify-between">
             <div>
               <span class="block text-[10px] uppercase tracking-wider text-white/80 font-display font-bold">Llave en Mano</span>
-              <span class="block font-display font-extrabold text-base text-white mt-1">$225 <span class="text-[11px] font-medium text-muted">/ 1 año</span></span>
-              <span class="block text-[11px] text-muted line-through">Antes $300</span>
+              <div class="mt-2 flex items-baseline gap-1 flex-wrap">
+                <span class="font-display font-extrabold text-2xl text-white leading-none">$225</span>
+                <span class="text-[11px] font-medium text-muted">/ 1 año</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-muted line-through">Antes $300</span>
+                <span class="text-[9.5px] font-display font-bold px-1.5 py-0.5 rounded bg-lime/15 text-lime">Ahorra $75</span>
+              </div>
             </div>
-            <p class="text-[10px] text-muted leading-snug mt-2">Precio especial lanzamiento diciembre.</p>
+            <p class="text-[10.5px] text-muted leading-snug mt-3 pt-2.5 border-t border-white/10">
+              Precio especial lanzamiento diciembre.
+            </p>
           </div>
         </div>
 
         <!-- Botones de acción -->
-        <div class="flex flex-col gap-2.5 pt-1">
+        <div class="flex flex-col gap-2.5">
           <!-- Botón principal: Solicitar Demo en Video -->
           <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20ver%20el%20video%20demo%20del%20Sistema%20Integral%20(Tienda%20Web%20%2B%20App%20de%20Escritorio)."
              target="_blank"
@@ -247,7 +481,7 @@
           <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20reservar%20uno%20de%20los%20cupos%20de%20lanzamiento%20para%20el%20Sistema%20Integral."
              target="_blank"
              rel="noopener noreferrer"
-             class="w-full py-3 px-5 rounded-2xl bg-white/10 text-white border border-white/15 hover:bg-white/15 font-display font-semibold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+             class="w-full py-3 px-5 rounded-2xl bg-white/10 text-white border border-white/15 hover:bg-white/15 hover:border-white/25 font-display font-semibold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
             <span>Reservar Cupo de Lanzamiento</span>
           </a>
         </div>
@@ -255,166 +489,13 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 2: PAQUETES EXPRÉS DE DICIEMBRE (ACORDEÓN)
-         ========================================================= -->
-    <section aria-labelledby="paquetes-title" class="flex flex-col gap-3.5">
-      <div class="px-1">
-        <h2 id="paquetes-title" class="font-display font-bold text-lg text-white">Paquetes Exprés de Diciembre</h2>
-        <p class="text-xs text-muted mt-0.5">Soluciones rápidas para atraer clientes a tu WhatsApp.</p>
-      </div>
-
-      <!-- Paquete 1: Pack Activación Pauta ($80) -->
-      <article class="rounded-2xl bg-surface border border-white/10 hover:border-lime/40 p-4 transition-colors flex flex-col gap-3">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-muted mb-1.5">
-              Ideal para probar
-            </span>
-            <h3 class="font-display font-bold text-base text-white">Pack Activación Pauta</h3>
-          </div>
-          <span class="font-display font-extrabold text-2xl text-white shrink-0">$50 <span class="text-[11px] font-medium text-muted">/ mes</span></span>
-        </div>
-
-        <button type="button"
-                class="toggle-details flex items-center justify-between text-xs font-medium text-muted hover:text-white transition-colors py-1"
-                aria-expanded="false"
-                data-target="details-pack-1">
-          <span>Ver qué incluye</span>
-          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-
-        <div id="details-pack-1" class="details-panel grid grid-rows-[0fr] opacity-0">
-          <div class="overflow-hidden">
-            <ul class="space-y-2 text-xs text-muted pb-1">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>2 diseños de alto impacto + 1 Reel corto de producto.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Campaña publicitaria.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Pack%20Activaci%C3%B3n%20Pauta%20(%2480)."
-           target="_blank" rel="noopener noreferrer"
-           class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-lime hover:text-bg text-white font-display font-semibold text-xs text-center transition-colors">
-          Solicitar Pack Activación
-        </a>
-      </article>
-
-      <!-- Paquete 2: Pack Ventas de Diciembre ($150) — Abierto por defecto -->
-      <article class="rounded-2xl bg-surfaceAlt border border-lime/50 shadow-[0_0_24px_rgba(212,255,0,0.06)] p-4 flex flex-col gap-3">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-lime text-bg mb-1.5">
-              Más solicitado
-            </span>
-            <h3 class="font-display font-bold text-base text-white">Pack Ventas de Diciembre</h3>
-          </div>
-          <span class="font-display font-extrabold text-2xl text-lime shrink-0">$125 <span class="text-[11px] font-medium text-muted">/ mes</span></span>
-        </div>
-
-        <button type="button"
-                class="toggle-details flex items-center justify-between text-xs font-medium text-white/80 hover:text-white transition-colors py-1"
-                aria-expanded="true"
-                data-target="details-pack-2">
-          <span>Ver qué incluye</span>
-          <svg class="w-4 h-4 rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-
-        <div id="details-pack-2" class="details-panel grid grid-rows-[1fr] opacity-100">
-          <div class="overflow-hidden">
-            <ul class="space-y-2 text-xs text-white/85 pb-1">
-             <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>2 historias diarias durante 5 días a la semana.</span>
-             </li>
-             <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>6 diseños promocionales + 3 Reels de producto.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Optimización de perfil de Instagram y WhatsApp Business.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Montaje y optimización de anuncios en Meta Ads durante el mes.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20reservar%20el%20Pack%20Ventas%20de%20Diciembre%20(%24150)."
-           target="_blank" rel="noopener noreferrer"
-           class="w-full py-3 px-4 rounded-xl bg-lime text-bg hover:brightness-110 font-display font-bold text-xs text-center transition-all">
-          Reservar Pack Ventas Diciembre
-        </a>
-      </article>
-
-      <!-- Paquete 3: Combo Sistema + Ventas ($350) -->
-      <article class="rounded-2xl bg-surface border border-white/10 hover:border-lime/40 p-4 transition-colors flex flex-col gap-3">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-lime mb-1.5">
-              Solución Completa
-            </span>
-            <h3 class="font-display font-bold text-base text-white">Combo Sistema + Ventas</h3>
-          </div>
-          <span class="font-display font-extrabold text-2xl text-white shrink-0">$350</span>
-        </div>
-
-        <button type="button"
-                class="toggle-details flex items-center justify-between text-xs font-medium text-muted hover:text-white transition-colors py-1"
-                aria-expanded="false"
-                data-target="details-pack-3">
-          <span>Ver qué incluye</span>
-          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-
-        <div id="details-pack-3" class="details-panel grid grid-rows-[0fr] opacity-0">
-          <div class="overflow-hidden">
-            <ul class="space-y-2 text-xs text-muted pb-1">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Sistema Integral completo (Tienda Online USD/Bs + App de Escritorio).</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>4 diseños promocionales de lanzamiento.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-lime shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Montaje de campaña en Meta Ads llevando tráfico directo a tu tienda.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Combo%20Sistema%20%2B%20Ventas%20(%24350)."
-           target="_blank" rel="noopener noreferrer"
-           class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-lime hover:text-bg text-white font-display font-semibold text-xs text-center transition-colors">
-          Solicitar Combo Completo
-        </a>
-      </article>
-
-      <!-- Nota transparente -->
-      <p class="text-[11px] text-muted/80 text-center leading-relaxed px-2">
-        En campañas, la inversión publicitaria va directo a Meta según tu presupuesto. Forma de pago: 50% al iniciar y 50% al entregar.
-      </p>
-    </section>
-
-    <!-- =========================================================
          SECCIÓN 3: CONTACTO RÁPIDO Y FOOTER
          ========================================================= -->
-    <section class="flex flex-col items-center gap-5 pt-1">
+    <section class="flex flex-col items-center gap-6 pt-1">
       <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20cotizar%20un%20servicio%20para%20mi%20negocio."
          target="_blank"
          rel="noopener noreferrer"
-         class="w-full py-3.5 px-5 rounded-2xl bg-surfaceAlt border border-white/15 hover:border-lime/60 text-white font-display font-semibold text-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+         class="w-full py-3.5 px-5 rounded-2xl bg-surfaceAlt border border-white/15 hover:border-lime/60 text-white font-display font-semibold text-xs flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
         <svg class="w-4 h-4 fill-current text-lime shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.338 5.012L2 22l5.106-1.339a9.97 9.97 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.492 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.826 14.242c-.246.692-1.43 1.326-1.972 1.409-.498.075-1.147.107-1.85-.117-.427-.136-.977-.318-1.678-.622-2.953-1.277-4.881-4.254-5.028-4.45-.148-.196-1.2-1.596-1.2-3.044 0-1.448.76-2.161 1.03-2.456.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.507.246.591.835 2.038.909 2.186.074.148.123.32.025.516-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.148.147-.302.307-.13.602.172.295.764 1.26 1.64 2.041 1.126 1.004 2.076 1.315 2.371 1.463.295.147.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.074.123.074.713-.172 1.405z"/>
         </svg>
@@ -438,7 +519,7 @@
     </section>
   </main>
 
-  <!-- JS puro para desplegar/ocultar detalles de los paquetes -->
+  <!-- JS puro para desplegar/ocultar detalles y alternar el texto del botón -->
   <script>
     (function () {
       const toggleButtons = document.querySelectorAll('.toggle-details');
@@ -448,6 +529,7 @@
           const targetId = btn.getAttribute('data-target');
           const panel = document.getElementById(targetId);
           const icon = btn.querySelector('svg');
+          const label = btn.querySelector('.toggle-label');
           const isOpen = btn.getAttribute('aria-expanded') === 'true';
 
           if (!panel) return;
@@ -458,10 +540,12 @@
             panel.classList.remove('grid-rows-[1fr]', 'opacity-100');
             panel.classList.add('grid-rows-[0fr]', 'opacity-0');
             if (icon) icon.classList.remove('rotate-180');
+            if (label) label.textContent = 'Ver qué incluye';
           } else {
             panel.classList.remove('grid-rows-[0fr]', 'opacity-0');
             panel.classList.add('grid-rows-[1fr]', 'opacity-100');
             if (icon) icon.classList.add('rotate-180');
+            if (label) label.textContent = 'Ocultar detalles';
           }
         });
       });
