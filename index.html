@@ -25,7 +25,7 @@
             bg: '#0E0E0E',
             surface: '#141414',
             surfaceAlt: '#191919',
-            lime: '#D4FF00',
+            lime: '#AAF801',
             muted: '#A1A1AA',
           },
           fontFamily: {
@@ -52,14 +52,14 @@
       background-size: 24px 24px;
     }
 
-    /* Brillo ambiental superior en lima eléctrico */
+    /* Brillo ambiental superior en #AAF801 */
     .ambient-glow {
-      background: radial-gradient(68% 46% at 50% 0%, rgba(212, 255, 0, 0.14) 0%, rgba(212, 255, 0, 0.035) 48%, rgba(14, 14, 14, 0) 100%);
+      background: radial-gradient(68% 46% at 50% 0%, rgba(170, 248, 1, 0.14) 0%, rgba(170, 248, 1, 0.035) 48%, rgba(14, 14, 14, 0) 100%);
     }
 
     /* Brillo superior sutil en tarjetas destacadas */
     .card-sheen {
-      background-image: radial-gradient(100% 55% at 50% 0%, rgba(212, 255, 0, 0.09) 0%, rgba(25, 25, 25, 0) 75%);
+      background-image: radial-gradient(100% 55% at 50% 0%, rgba(170, 248, 1, 0.09) 0%, rgba(25, 25, 25, 0) 75%);
     }
 
     /* Animación suave de entrada */
@@ -98,7 +98,7 @@
     <header class="flex flex-col items-center text-center">
       <!-- Avatar circular con ./logo.jpeg y respaldo SVG automático -->
       <div class="relative mb-4">
-        <div class="w-24 h-24 rounded-full overflow-hidden bg-[#121212] ring-1 ring-white/15 ring-offset-2 ring-offset-bg shadow-[0_0_38px_rgba(212,255,0,0.18)] flex items-center justify-center">
+        <div class="w-24 h-24 rounded-full overflow-hidden bg-[#121212] ring-1 ring-white/15 ring-offset-2 ring-offset-bg shadow-[0_0_38px_rgba(170,248,1,0.18)] flex items-center justify-center">
           <img
             src="./logo.jpeg"
             alt="Logo Flow Agency"
@@ -108,7 +108,7 @@
           <!-- SVG minimalista de respaldo si ./logo.jpeg no está presente -->
           <svg id="logoFallbackSvg" class="hidden w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Flow Agency Monograma">
             <path d="M22 14H52L48.5 23.5H27.5L25 30H43.5L40 39.5H21.5L16.5 52H7.5L18.5 21.5C19.6 17 20.6 14 22 14Z" fill="#FFFFFF" />
-            <path d="M27.5 43.5H37.5L32.5 52H22.5L27.5 43.5Z" fill="#D4FF00" />
+            <path d="M27.5 43.5H37.5L32.5 52H22.5L27.5 43.5Z" fill="#AAF801" />
           </svg>
         </div>
       </div>
@@ -212,7 +212,7 @@
       </article>
 
       <!-- Paquete 2: Pack Ventas de Diciembre ($125/mes) — Destacado y abierto por defecto -->
-      <article class="rounded-3xl bg-surfaceAlt card-sheen border border-lime/50 shadow-[0_0_28px_rgba(212,255,0,0.08)] p-5 flex flex-col gap-3.5">
+      <article class="rounded-3xl bg-surfaceAlt card-sheen border border-lime/50 shadow-[0_0_28px_rgba(170,248,1,0.08)] p-5 flex flex-col gap-3.5">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <span class="inline-block text-[10px] font-display font-bold px-2.5 py-0.5 rounded-full bg-lime text-bg mb-2 uppercase tracking-wide">
@@ -264,7 +264,7 @@
         <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20reservar%20el%20Pack%20Ventas%20de%20Diciembre%20(%24125%2Fmes)."
            target="_blank"
            rel="noopener noreferrer"
-           class="w-full py-3.5 px-4 rounded-2xl bg-lime text-bg hover:brightness-110 font-display font-extrabold text-xs text-center shadow-[0_8px_22px_rgba(212,255,0,0.2)] transition-all active:scale-[0.98]">
+           class="w-full py-3.5 px-4 rounded-2xl bg-lime text-bg hover:brightness-110 font-display font-extrabold text-xs text-center shadow-[0_8px_22px_rgba(170,248,1,0.2)] transition-all active:scale-[0.98]">
           Reservar Pack Ventas Diciembre
         </a>
       </article>
@@ -315,7 +315,7 @@
           </div>
         </div>
 
-        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Combo%20Sistema%20%2B%20Ventas%20(%24350)."
+        <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20me%20interesa%20el%20Combo%20Sistema%20%2B%20Ventas%20(%24325)."
            target="_blank"
            rel="noopener noreferrer"
            class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-lime hover:text-bg text-white font-display font-semibold text-xs text-center transition-all active:scale-[0.98]">
@@ -340,7 +340,7 @@
          SECCIÓN 2: TARJETA ESTRELLA DESTACADA (SISTEMA INTEGRAL)
          ========================================================= -->
     <section id="sistema" aria-labelledby="flagship-title" class="scroll-mt-6">
-      <div class="relative rounded-3xl bg-gradient-to-b from-surfaceAlt to-surface card-sheen border border-lime/35 shadow-[0_0_40px_rgba(212,255,0,0.08)] p-5 flex flex-col gap-5">
+      <div class="relative rounded-3xl bg-gradient-to-b from-surfaceAlt to-surface card-sheen border border-lime/35 shadow-[0_0_40px_rgba(170,248,1,0.08)] p-5 flex flex-col gap-5">
 
         <!-- Etiqueta superior pulsante -->
         <div class="flex items-center">
@@ -470,7 +470,7 @@
           <a href="https://wa.me/584245542026?text=Hola%20Flow%20Agency%2C%20quiero%20ver%20el%20video%20demo%20del%20Sistema%20Integral%20(Tienda%20Web%20%2B%20App%20de%20Escritorio)."
              target="_blank"
              rel="noopener noreferrer"
-             class="w-full py-3.5 px-5 rounded-2xl bg-lime text-bg font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(212,255,0,0.22)] hover:brightness-110 active:scale-[0.98] transition-all">
+             class="w-full py-3.5 px-5 rounded-2xl bg-lime text-bg font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(170,248,1,0.22)] hover:brightness-110 active:scale-[0.98] transition-all">
             <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
